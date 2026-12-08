@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head, crop_photo, badge %}
+{% block title %}{{ t('Your Crop Recommendations') }} - AGRO SERVE{% endblock %}
+{% block content %}
+{{ page_head(t("Your Crop Recommendations"), tf("Best matches for {name}'s land, highest score first.", name=summary.name)) }}
+{% set speak = tf("Your best crop is {c1}, with {s1} percent suitability. Next are {c2} and {c3}.",
+                  c1=results[0].crop.name, s1=results[0].score, c2=results[1].crop.name, c3=results[2].crop.name) %}
+<section class="section cream">
+  <div class="container">
+    <div class="card summary">
+      <h3>{{ t('Your farm details') }}</h3>
+      <div class="chips">
+        <span>📍 {{ summary.district }}</span><span>🪨 {{ term(summary.soil) }}</span><span>🗓️ {{ term(summary.season) }}</span>
+        <span>🌧️ {{ summary.rainfall }} {{ t('mm') }}</span><span>💧 {{ tf("{water} water", water=summary.water) }}</span><span>📐 {{ summary.acres }} {{ t('acres') }}</span>
+      </div>
+    </div>
+    <div class="grid grid-3 results">
+      {% for r in results %}
+      <article class="card crop-card">
+        {{ crop_photo(r.crop) }}
+        <div class="card-body">
+          <div class="row"><h3>{{ term(r.crop.name) }}</h3>{{ badge(r.label) }}</div>
+          <div class="score"><div class="bar"><span style="width:{{ r.score }}%"></span></div><b>{{ r.score }}%</b></div>
+          <ul class="reasons">{% for text, vals in r.reasons %}<li>{{ tf(text, **vals) }}</li>{% endfor %}</ul>
+          <p class="facts">{{ t('Soil:') }} {{ r.crop.soils|map('term')|join(', ') }}<br>{{ t('Water:') }} {{ term(r.crop.water) }} · {{ t('Season:') }} {{ r.crop.seasons|map('term')|join(', ') }}</p>
+          <a class="btn btn-outline btn-sm" href="{{ url_for('crop_detail', slug=r.crop.slug) }}">{{ t('View Details') }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="btn-row center-row">
+      <button type="button" class="btn btn-gold" data-speak="{{ speak }}">🔊 {{ t('Read aloud') }}</button>
+      <a class="btn btn-primary" href="{{ url_for('compare', a=results[0].crop.slug, b=results[1].crop.slug, c=results[2].crop.slug, acres=summary.acres) }}">{{ t('Compare Top 3 Crops') }}</a>
+      <a class="btn btn-outline" href="{{ url_for('farm_details') }}">{{ t('Change Details') }}</a>
+    </div>
+    <div class="card explain">
+      <h3>{{ t('How the suitability score is calculated') }}</h3>
+      <p>{{ t("Each crop gets up to 100 points: Soil 30 + Season 30 + Rainfall 20 + Water 20. Soil and season score full or zero. Rainfall loses 1 point for every 25 mm outside the crop's ideal range. Water scores 20 for an exact match, 10 if one level off and 0 if two levels off. 80+ Highly Suitable, 50-79 Suitable, below 50 Less Suitable.") }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

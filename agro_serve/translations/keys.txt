@@ -1,0 +1,265 @@
+1|Home
+2|Farm Details
+3|Crop Information
+4|Compare Crops
+5|Farming Guide
+6|Dashboard
+7|About Us
+8|Get Started
+9|Language
+10|Explore
+11|Contact
+12|About Us & Feedback
+13|A community project that helps farmers choose suitable crops and compare estimated profit.
+14|Estimates only. Actual results depend on weather, prices and farm costs. Replace the sample contact details with your own.
+15|Crop recommendations for farmers
+16|Grow Smarter, Harvest Better.
+17|Enter your soil, season, rainfall and water. AGRO SERVE suggests the crops that suit your land and estimates what each one could earn, so you can choose with confidence.
+18|Explore Crops
+19|Free to use
+20|Simple scoring
+21|Profit estimates
+22|Why Choose AGRO SERVE?
+23|Four tools that turn your land details into a clear crop decision.
+24|Smart Crop Recommendations
+25|Every crop is scored out of 100 against your conditions.
+26|Soil-Based Suggestions
+27|Black, red, sandy, clay, alluvial or loamy: results follow your soil.
+28|Market Price Information
+29|See price per quintal in rupees, clearly marked as sample or live.
+30|Profit Estimation
+31|Yield, income, cost and estimated profit for your land size.
+32|How It Works
+33|How it works
+34|Three simple steps from farm details to a crop plan.
+35|Enter Farm Details
+36|Add your district, soil type, season, expected rainfall, water availability and land area.
+37|Analyze Farm Conditions
+38|The system checks each crop against your land using clear, easy-to-explain rules.
+39|Get Crop Recommendations
+40|See the best crops with reasons, then compare their estimated profit.
+41|Popular Crops
+42|Tap a crop to see soil, season, water needs and growing tips.
+43|View details →
+44|Benefits of Smart Farming
+45|Choosing the right crop early protects your seed, water and money.
+46|Fewer risky choices.
+47|Avoid crops that do not suit your soil or season.
+48|Better use of water.
+49|Match crops to the water you actually have.
+50|Clearer finances.
+51|Compare income and cost before you sow.
+52|Confident decisions.
+53|Every score comes with plain reasons.
+54|Compare Crop Profit
+55|Ready to Find the Right Crop for Your Land?
+56|It takes less than a minute.
+57|Tell us about your land. It takes about a minute.
+58|Farmer Name
+59|e.g. Ramesh
+60|Location / District
+61|e.g. Mandya
+62|Soil Type
+63|Select soil type
+64|Season
+65|Select season
+66|Expected Rainfall (mm)
+67|e.g. 900
+68|Total rain expected in the season, between 100 and 4000 mm.
+69|Water Availability
+70|Select water level
+71|Low: rain only. High: canal, borewell or tank all season.
+72|Land Area (acres)
+73|e.g. 5
+74|Get Crop Recommendation
+75|Reset Form
+76|Why we ask
+77|Soil and season
+78|decide which crops can grow well.
+79|Rainfall and water
+80|show how much irrigation you will need.
+81|Land area
+82|lets us estimate total income and profit.
+83|Your details are only used to build your recommendation.
+84|Please check your entries: rainfall must be 100-4000 mm and land area 0.1-1000 acres.
+85|Fill the form by voice
+86|Your Crop Recommendations
+87|Best matches for {name}'s land, highest score first.
+88|Your farm details
+89|{water} water
+90|Soil:
+91|Water:
+92|Season:
+93|View Details
+94|Compare Top 3 Crops
+95|Change Details
+96|Read aloud
+97|Your best crop is {c1}, with {s1} percent suitability. Next are {c2} and {c3}.
+98|How the suitability score is calculated
+99|Each crop gets up to 100 points: Soil 30 + Season 30 + Rainfall 20 + Water 20. Soil and season score full or zero. Rainfall loses 1 point for every 25 mm outside the crop's ideal range. Water scores 20 for an exact match, 10 if one level off and 0 if two levels off. 80+ Highly Suitable, 50-79 Suitable, below 50 Less Suitable.
+100|Highly Suitable
+101|Suitable
+102|Less Suitable
+103|{soil} suits {crop}.
+104|{soil} is not the best soil for {crop}.
+105|{season} is a good growing season for it.
+106|It is usually grown in {seasons}, not {season}.
+107|Your rainfall ({rain} mm) is within its ideal {low}-{high} mm range.
+108|Your rainfall ({rain} mm) is outside its ideal {low}-{high} mm range.
+109|It needs {need} water; you have {have} water.
+110|My Dashboard
+111|Your recent searches and best-match crops on this device.
+112|Best: {crop} · {score}%
+113|Clear History
+114|No searches yet
+115|Enter your farm details and your recommendations will appear here.
+116|Soil, season, water needs and growing tips for nine common crops.
+117|Suitable soil
+118|Best season
+119|Rainfall
+120|Water need
+121|Growing duration
+122|Cultivation tips
+123|Compare Profit
+124|All Crops
+125|India's staple grain, grown in flooded fields.
+126|A cool-season cereal that thrives in winter.
+127|A fast-growing, versatile cereal for food and fodder.
+128|A cash crop grown for fibre, best on black soil.
+129|A long-duration, high-water crop grown for sugar.
+130|A hardy oilseed that suits light, well-drained soil.
+131|A nutritious millet that tolerates dry conditions.
+132|Sorghum: a drought-tolerant grain and fodder crop.
+133|Hardy small-grain crops that need very little water.
+134|Compare Crops and Estimate Profit
+135|Choose up to three crops and your land size to compare estimated returns.
+136|Crop {n}
+137|None
+138|Select
+139|Compare
+140|Measure
+141|Water requirement
+142|Yield per acre
+143|Total yield ({acres} acres)
+144|Market price per quintal
+145|(sample)
+146|Cultivation cost
+147|Expected income
+148|Estimated net profit
+149|Estimated profit comparison
+150|Prices, yields and costs are sample values for demonstration, not live market prices (mandi: sample data). This is an estimated profit, not a guaranteed one: actual profit varies with yield, prices, weather, labour, fertilizer and transport.
+151|Weather, fertilizer and cultivation basics in one place.
+152|Weather snapshot
+153|Sample values for layout. Live weather from a free API is added in a later step.
+154|Temperature
+155|Rainfall today
+156|Humidity
+157|Conditions
+158|Cloudy
+159|Suggestion:
+160|Light rain and high humidity: avoid spraying today and watch for fungal disease.
+161|Fertilizer and nutrient guide
+162|Crop
+163|Nutrient needs (N-P-K) and fertilizers
+164|General guidance only. Please verify fertilizer doses with a soil-test report from your local agriculture office.
+165|Cultivation and soil tips
+166|Prepare the soil
+167|Plough, level and add farmyard manure before sowing.
+168|Water wisely
+169|Irrigate at critical growth stages instead of flooding often.
+170|Improve the soil
+171|Rotate crops, add compost and keep crop residue as mulch.
+172|About AGRO SERVE
+173|A community project helping farmers decide what to grow.
+174|Our objective
+175|Help farmers find suitable crops for their land and understand which may give better returns.
+176|Rule-based scoring on soil, season, rainfall and water, plus simple profit formulas.
+177|Built with
+178|HTML, CSS, JavaScript, Python and Flask. Lightweight, free to host.
+179|Contact and feedback
+180|Thank you, {name}! Your message was received.
+181|Thank you! Your message was received.
+182|Name
+183|Email
+184|Feedback message
+185|Send Feedback
+186|Get in touch
+187|Messages are saved to the database in a later step.
+188|Black Soil
+189|Red Soil
+190|Sandy Soil
+191|Clay Soil
+192|Alluvial Soil
+193|Loamy Soil
+194|Kharif
+195|Rabi
+196|Zaid
+197|Low
+198|Moderate
+199|High
+200|Rice
+201|Wheat
+202|Maize
+203|Cotton
+204|Sugarcane
+205|Groundnut
+206|Ragi
+207|Jowar
+208|Millets
+209|mm
+210|acres
+211|quintals
+212|days
+213|months
+214|Speak
+215|Stop
+216|Listening…
+217|I heard:
+218|Sorry, I did not catch that. Please try again.
+219|Voice input is not supported in this browser. Please use Chrome or Edge.
+220|Microphone permission was blocked. Please allow it in your browser.
+221|Voice input needs an internet connection.
+222|Please say your name
+223|Which district is your farm in?
+224|What is your soil type? For example black, red or sandy.
+225|Which season? Kharif, Rabi or Zaid.
+226|How much rainfall do you expect, in millimetres?
+227|How much water do you have? Low, moderate or high.
+228|How many acres of land do you have?
+229|All done! Press the button to see your crops.
+230|Level the field and keep a thin layer of water.
+231|Transplant healthy seedlings 20-25 days old.
+232|Drain the field a week before harvest.
+233|Sow in November for best yield.
+234|Irrigate at crown root and flowering stages.
+235|Remove weeds in the first 40 days.
+236|Ensure good drainage; waterlogging harms roots.
+237|Earth up plants at 30-35 days.
+238|Water at tasseling and grain filling.
+239|Keep proper plant spacing for airflow.
+240|Scout regularly for bollworm.
+241|Pick bolls when fully open and dry.
+242|Plant disease-free setts.
+243|Irrigate regularly, especially in summer.
+244|Trash mulching saves water.
+245|Prefer loose soil so pods can form.
+246|Apply gypsum at flowering.
+247|Avoid standing water.
+248|Transplant seedlings for higher yield.
+249|Needs little irrigation once established.
+250|Thin and weed at 20-25 days.
+251|Sow at the start of the rains.
+252|Thin plants to the right spacing.
+253|Harvest when grains harden.
+254|Suits poor, dry soils.
+255|Sow with the first good rain.
+256|Very low input cost.
+257|High nitrogen, moderate phosphorus and potash. Urea, DAP, MOP; split nitrogen into 2-3 doses.
+258|Balanced N-P-K. Apply phosphorus and potash at sowing, nitrogen in two splits.
+259|Responds well to nitrogen. Urea in splits, DAP at sowing, add zinc if deficient.
+260|Needs nitrogen and potash. Apply in splits; avoid excess nitrogen.
+261|Heavy feeder of nitrogen and potash. Apply in 3 splits with organic manure.
+262|Needs phosphorus, calcium and sulphur. Gypsum at flowering; little nitrogen.
+263|Moderate nitrogen and phosphorus. Farmyard manure improves yield.
+264|Moderate nitrogen. Apply half at sowing and half at 30 days.
+265|Low nutrient needs. A small dose of nitrogen and farmyard manure is enough.

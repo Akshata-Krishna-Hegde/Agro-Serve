@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% block title %}{{ t('Farm Details') }} - AGRO SERVE{% endblock %}
+{% block content %}
+{{ page_head(t("Farm Details"), t("Tell us about your land. It takes about a minute.")) }}
+<section class="section cream">
+  <div class="container form-layout">
+    <form class="card form" method="post" action="{{ url_for('recommendations') }}">
+      {% if error %}<div class="alert">{{ t(error) }}</div>{% endif %}
+      <!-- Guided voice mode: the site asks each question aloud and fills the answer -->
+      <button type="button" class="btn btn-outline btn-sm voice-guide" id="voiceGuide">🎙️ {{ t('Fill the form by voice') }}</button>
+      <div class="form-grid">
+        <label>{{ t('Farmer Name') }}
+          <input type="text" name="name" data-voice="text" placeholder="{{ t('e.g. Ramesh') }}" value="{{ form.get('name', '') }}" required></label>
+        <label>{{ t('Location / District') }}
+          <input type="text" name="district" data-voice="text" placeholder="{{ t('e.g. Mandya') }}" value="{{ form.get('district', '') }}" required></label>
+        <label>{{ t('Soil Type') }}
+          <select name="soil" data-voice="select" required><option value="">{{ t('Select soil type') }}</option>
+          {% for s in soils %}<option value="{{ s }}" data-alias="{{ aliases(s) }}" {{ 'selected' if form.get('soil') == s }}>{{ term(s) }}</option>{% endfor %}</select></label>
+        <label>{{ t('Season') }}
+          <select name="season" data-voice="select" required><option value="">{{ t('Select season') }}</option>
+          {% for s in seasons %}<option value="{{ s }}" data-alias="{{ aliases(s) }}" {{ 'selected' if form.get('season') == s }}>{{ term(s) }}</option>{% endfor %}</select></label>
+        <label>{{ t('Expected Rainfall (mm)') }}
+          <input type="number" name="rainfall" data-voice="number" min="100" max="4000" placeholder="{{ t('e.g. 900') }}" value="{{ form.get('rainfall', '') }}" required>
+          <small>{{ t('Total rain expected in the season, between 100 and 4000 mm.') }}</small></label>
+        <label>{{ t('Water Availability') }}
+          <select name="water" data-voice="select" required><option value="">{{ t('Select water level') }}</option>
+          {% for l in levels %}<option value="{{ l }}" data-alias="{{ aliases(l) }}" {{ 'selected' if form.get('water') == l }}>{{ term(l) }}</option>{% endfor %}</select>
+          <small>{{ t('Low: rain only. High: canal, borewell or tank all season.') }}</small></label>
+        <label>{{ t('Land Area (acres)') }}
+          <input type="number" name="acres" data-voice="number" min="0.1" max="1000" step="0.1" placeholder="{{ t('e.g. 5') }}" value="{{ form.get('acres', '') }}" required></label>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">{{ t('Get Crop Recommendation') }}</button>
+        <button type="reset" class="btn btn-outline">{{ t('Reset Form') }}</button>
+      </div>
+    </form>
+    <aside class="card side">
+      <h3>{{ t('Why we ask') }}</h3>
+      <ul class="checks">
+        <li><b>{{ t('Soil and season') }}</b> {{ t('decide which crops can grow well.') }}</li>
+        <li><b>{{ t('Rainfall and water') }}</b> {{ t('show how much irrigation you will need.') }}</li>
+        <li><b>{{ t('Land area') }}</b> {{ t('lets us estimate total income and profit.') }}</li>
+      </ul>
+      <p class="note">{{ t('Your details are only used to build your recommendation.') }}</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

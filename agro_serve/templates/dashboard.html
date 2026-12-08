@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% block title %}{{ t('My Dashboard') }} - AGRO SERVE{% endblock %}
+{% block content %}
+{{ page_head(t("My Dashboard"), t("Your recent searches and best-match crops on this device.")) }}
+<section class="section cream"><div class="container">
+  {% if history %}
+  <div class="grid grid-3">
+    {% for h in history %}
+    <div class="card hist">
+      <span class="pill high">{{ tf("Best: {crop} · {score}%", crop=h.best, score=h.score) }}</span>
+      <h3>{{ h.name }}{% if h.district %}, {{ h.district }}{% endif %}</h3>
+      <p>{{ term(h.soil) }} · {{ term(h.season) }} · {{ h.rainfall }} {{ t('mm') }} · {{ tf("{water} water", water=h.water) }} · {{ h.acres }} {{ t('acres') }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <form method="post" class="center-row"><button class="btn btn-outline" type="submit">{{ t('Clear History') }}</button></form>
+  {% else %}
+  <div class="card empty">
+    <span class="icon">📋</span><h3>{{ t('No searches yet') }}</h3>
+    <p>{{ t('Enter your farm details and your recommendations will appear here.') }}</p>
+    <a class="btn btn-primary" href="{{ url_for('farm_details') }}">{{ t('Get Started') }}</a>
+  </div>
+  {% endif %}
+</div></section>
+{% endblock %}

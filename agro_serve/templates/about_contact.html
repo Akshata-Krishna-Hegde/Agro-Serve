@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% block title %}{{ t('About Us') }} - AGRO SERVE{% endblock %}
+{% block content %}
+{{ page_head(t("About AGRO SERVE"), t("A community project helping farmers decide what to grow.")) }}
+<section class="section cream"><div class="container grid grid-3">
+  <div class="card feature"><span class="icon">🎯</span><h3>{{ t('Our objective') }}</h3><p>{{ t('Help farmers find suitable crops for their land and understand which may give better returns.') }}</p></div>
+  <div class="card feature"><span class="icon">⚙️</span><h3>{{ t('How it works') }}</h3><p>{{ t('Rule-based scoring on soil, season, rainfall and water, plus simple profit formulas.') }}</p></div>
+  <div class="card feature"><span class="icon">🧰</span><h3>{{ t('Built with') }}</h3><p>{{ t('HTML, CSS, JavaScript, Python and Flask. Lightweight, free to host.') }}</p></div>
+</div></section>
+<section class="section"><div class="container form-layout">
+  <form class="card form" method="post" action="{{ url_for('about') }}">
+    <h3>{{ t('Contact and feedback') }}</h3>
+    {% if sent %}<div class="alert ok">{{ tf("Thank you, {name}! Your message was received.", name=name) if name else t("Thank you! Your message was received.") }}</div>{% endif %}
+    <label>{{ t('Name') }}<input type="text" name="name" data-voice="text" required></label>
+    <label>{{ t('Email') }}<input type="email" name="email" required></label>
+    <label>{{ t('Feedback message') }}<textarea name="message" data-voice="text" rows="5" required></textarea></label>
+    <button class="btn btn-primary" type="submit">{{ t('Send Feedback') }}</button>
+  </form>
+  <aside class="card side"><h3>{{ t('Get in touch') }}</h3>
+    <p>✉️ hello@agroserve.example</p><p>📞 +91 00000 00000</p>
+    <p class="note">{{ t('Messages are saved to the database in a later step.') }}</p></aside>
+</div></section>
+{% endblock %}

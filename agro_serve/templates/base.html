@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-speech="{{ speech_locale }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AGRO SERVE{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Noto Sans Devanagari and Noto Sans Kannada make Hindi and Kannada text look right on every device -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  {% set ep = request.endpoint %}
+  <!-- Navbar: written once, shown on every page. Full row on desktop, hamburger only on small screens. -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}" class="logo">🌱 AGRO SERVE</a>
+      <nav id="navLinks" class="nav-links">
+        <a href="{{ url_for('home') }}" class="{{ 'active' if ep == 'home' }}">{{ t('Home') }}</a>
+        <a href="{{ url_for('farm_details') }}" class="{{ 'active' if ep in ('farm_details', 'recommendations') }}">{{ t('Farm Details') }}</a>
+        <a href="{{ url_for('crop_info') }}" class="{{ 'active' if ep in ('crop_info', 'crop_detail') }}">{{ t('Crop Information') }}</a>
+        <a href="{{ url_for('compare') }}" class="{{ 'active' if ep == 'compare' }}">{{ t('Compare Crops') }}</a>
+        <a href="{{ url_for('farming_guide') }}" class="{{ 'active' if ep == 'farming_guide' }}">{{ t('Farming Guide') }}</a>
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ep == 'dashboard' }}">{{ t('Dashboard') }}</a>
+        <a href="{{ url_for('about') }}" class="{{ 'active' if ep == 'about' }}">{{ t('About Us') }}</a>
+        <a href="{{ url_for('farm_details') }}" class="btn btn-primary btn-sm">{{ t('Get Started') }}</a>
+      </nav>
+      <!-- Language switcher: always visible, also on phones -->
+      <div class="lang-switch">
+        <span aria-hidden="true">🌐</span>
+        <label class="sr-only" for="langSelect">{{ t('Language') }}</label>
+        <select id="langSelect" onchange="location.href='/set-language/' + this.value">
+          {% for code, name in LANGS.items() %}<option value="{{ code }}" {{ 'selected' if code == lang }}>{{ name }}</option>{% endfor %}
+        </select>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="footer-logo">🌱 AGRO SERVE</strong>
+        <p>{{ t('A community project that helps farmers choose suitable crops and compare estimated profit.') }}</p>
+      </div>
+      <div class="footer-links"><h4>{{ t('Explore') }}</h4>
+        <a href="{{ url_for('farm_details') }}">{{ t('Farm Details') }}</a>
+        <a href="{{ url_for('crop_info') }}">{{ t('Crop Information') }}</a>
+        <a href="{{ url_for('compare') }}">{{ t('Compare Crops') }}</a>
+        <a href="{{ url_for('farming_guide') }}">{{ t('Farming Guide') }}</a>
+      </div>
+      <div class="footer-links"><h4>{{ t('Contact') }}</h4>
+        <span>✉️ hello@agroserve.example</span>
+        <span>📞 +91 00000 00000</span>
+        <a href="{{ url_for('about') }}">{{ t('About Us & Feedback') }}</a>
+      </div>
+    </div>
+    <p class="footer-note">{{ t('Estimates only. Actual results depend on weather, prices and farm costs. Replace the sample contact details with your own.') }}</p>
+  </footer>
+  <script>window.AGRO_I18N = {{ js_i18n|tojson }};</script>
+  <script src="/js/script.js"></script>
+  <script src="/js/voice.js"></script>
+</body>
+</html>

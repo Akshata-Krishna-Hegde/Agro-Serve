@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% block title %}{{ t('Compare Crops') }} - AGRO SERVE{% endblock %}
+{% block content %}
+{{ page_head(t("Compare Crops and Estimate Profit"), t("Choose up to three crops and your land size to compare estimated returns.")) }}
+<section class="section cream"><div class="container">
+  <form class="card compare-form" method="get" action="{{ url_for('compare') }}">
+    {% for key in "abc" %}
+    {% set want = selected[loop.index0] if loop.index0 < selected|length else "" %}
+    <label>{{ tf("Crop {n}", n=loop.index) }}
+      <select name="{{ key }}"><option value="">{{ t('None') if not loop.first else t('Select') }}</option>
+      {% for c in crops %}<option value="{{ c.slug }}" {{ 'selected' if c.slug == want }}>{{ term(c.name) }}</option>{% endfor %}</select></label>
+    {% endfor %}
+    <label>{{ t('Land Area (acres)') }}<input type="number" name="acres" min="0.1" max="1000" step="0.1" value="{{ acres }}"></label>
+    <button class="btn btn-primary" type="submit">{{ t('Compare') }}</button>
+  </form>
+
+  <div class="card table-wrap">
+    <table class="table">
+      <thead><tr><th>{{ t('Measure') }}</th>{% for r in rows %}<th>{{ r.crop.icon }} {{ term(r.crop.name) }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><td>{{ t('Suitable soil') }}</td>{% for r in rows %}<td>{{ r.crop.soils|map('term')|join(', ') }}</td>{% endfor %}</tr>
+        <tr><td>{{ t('Water requirement') }}</td>{% for r in rows %}<td>{{ term(r.crop.water) }}</td>{% endfor %}</tr>
+        <tr><td>{{ t('Growing duration') }}</td>{% for r in rows %}<td>{{ r.crop.duration|dur }}</td>{% endfor %}</tr>
+        <tr><td>{{ t('Yield per acre') }}</td>{% for r in rows %}<td>{{ r.crop.yield_q }} {{ t('quintals') }}</td>{% endfor %}</tr>
+        <tr><td>{{ tf("Total yield ({acres} acres)", acres=acres) }}</td>{% for r in rows %}<td>{{ '%.0f'|format(r.total_yield) }} {{ t('quintals') }}</td>{% endfor %}</tr>
+        <tr><td>{{ t('Market price per quintal') }} <em>{{ t('(sample)') }}</em></td>{% for r in rows %}<td>{{ r.crop.price|inr }}</td>{% endfor %}</tr>
+        <tr><td>{{ t('Cultivation cost') }}</td>{% for r in rows %}<td>{{ r.cost|inr }}</td>{% endfor %}</tr>
+        <tr><td>{{ t('Expected income') }}</td>{% for r in rows %}<td>{{ r.income|inr }}</td>{% endfor %}</tr>
+        <tr class="total"><td>{{ t('Estimated net profit') }}</td>{% for r in rows %}<td class="{{ 'neg' if r.profit < 0 else 'pos' }}">{{ r.profit|inr }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>{{ t('Estimated profit comparison') }}</h3>
+    <div class="hbars">
+      {% for r in rows %}
+      <div class="hbar"><span class="hb-name">{{ term(r.crop.name) }}</span>
+        <div class="hb-track"><div class="hb-fill {{ 'neg' if r.profit < 0 }}" style="width:{{ (100 * r.profit / best) if r.profit > 0 and best > 0 else 0 }}%"></div></div>
+        <b>{{ r.profit|inr }}</b></div>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="note center-note">{{ t("Prices, yields and costs are sample values for demonstration, not live market prices (mandi: sample data). This is an estimated profit, not a guaranteed one: actual profit varies with yield, prices, weather, labour, fertilizer and transport.") }}</p>
+</div></section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head, crop_photo %}
+{% block title %}{{ term(crop.name) }} - AGRO SERVE{% endblock %}
+{% block content %}
+{{ page_head(term(crop.name), t(crop.desc)) }}
+<section class="section cream"><div class="container split">
+  {{ crop_photo(crop, "split-photo") }}
+  <div class="card">
+    <table class="facts-table">
+      <tr><th>{{ t('Suitable soil') }}</th><td>{{ crop.soils|map('term')|join(', ') }}</td></tr>
+      <tr><th>{{ t('Best season') }}</th><td>{{ crop.seasons|map('term')|join(', ') }}</td></tr>
+      <tr><th>{{ t('Rainfall') }}</th><td>{{ crop.rain[0] }}-{{ crop.rain[1] }} {{ t('mm') }}</td></tr>
+      <tr><th>{{ t('Water need') }}</th><td>{{ term(crop.water) }}</td></tr>
+      <tr><th>{{ t('Growing duration') }}</th><td>{{ crop.duration|dur }}</td></tr>
+    </table>
+    <h3>{{ t('Cultivation tips') }}</h3>
+    <ul class="checks">{% for tip in crop.tips %}<li>{{ t(tip) }}</li>{% endfor %}</ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ url_for('compare', a=crop.slug) }}">{{ t('Compare Profit') }}</a>
+      <a class="btn btn-outline" href="{{ url_for('crop_info') }}">{{ t('All Crops') }}</a>
+    </div>
+  </div>
+</div></section>
+{% endblock %}

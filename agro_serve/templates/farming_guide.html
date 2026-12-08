@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% block title %}{{ t('Farming Guide') }} - AGRO SERVE{% endblock %}
+{% block content %}
+{{ page_head(t("Farming Guide"), t("Weather, fertilizer and cultivation basics in one place.")) }}
+<section class="section cream"><div class="container">
+  <h2>{{ t('Weather snapshot') }}</h2>
+  <p class="note">{{ t('Sample values for layout. Live weather from a free API is added in a later step.') }}</p>
+  <div class="grid grid-4">
+    <div class="card stat"><span>🌡️</span><b>28°C</b><small>{{ t('Temperature') }}</small></div>
+    <div class="card stat"><span>🌧️</span><b>4 {{ t('mm') }}</b><small>{{ t('Rainfall today') }}</small></div>
+    <div class="card stat"><span>💧</span><b>72%</b><small>{{ t('Humidity') }}</small></div>
+    <div class="card stat"><span>⛅</span><b>{{ t('Cloudy') }}</b><small>{{ t('Conditions') }}</small></div>
+  </div>
+  <div class="card tip"><b>{{ t('Suggestion:') }}</b> {{ t('Light rain and high humidity: avoid spraying today and watch for fungal disease.') }}</div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2>{{ t('Fertilizer and nutrient guide') }}</h2>
+  <div class="card table-wrap"><table class="table">
+    <thead><tr><th>{{ t('Crop') }}</th><th>{{ t('Nutrient needs (N-P-K) and fertilizers') }}</th></tr></thead>
+    <tbody>{% for c in crops %}<tr><td>{{ c.icon }} {{ term(c.name) }}</td><td>{{ t(c.nutrients) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="note">{{ t('General guidance only. Please verify fertilizer doses with a soil-test report from your local agriculture office.') }}</p>
+</div></section>
+
+<section class="section cream"><div class="container">
+  <h2>{{ t('Cultivation and soil tips') }}</h2>
+  <div class="grid grid-3">
+    <div class="card feature"><span class="icon">🌱</span><h3>{{ t('Prepare the soil') }}</h3><p>{{ t('Plough, level and add farmyard manure before sowing.') }}</p></div>
+    <div class="card feature"><span class="icon">💧</span><h3>{{ t('Water wisely') }}</h3><p>{{ t('Irrigate at critical growth stages instead of flooding often.') }}</p></div>
+    <div class="card feature"><span class="icon">♻️</span><h3>{{ t('Improve the soil') }}</h3><p>{{ t('Rotate crops, add compost and keep crop residue as mulch.') }}</p></div>
+  </div>
+</div></section>
+{% endblock %}
