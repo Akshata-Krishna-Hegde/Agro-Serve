@@ -55,7 +55,7 @@
     <div class="grid grid-3">
       {% for crop in popular %}
       <a class="card crop-card" href="{{ url_for('crop_detail', slug=crop.slug) }}">
-        {{ crop_photo(crop) }}
+        <img src="/images/crops/{{ crop.slug }}.jpg" alt="{{ term(crop.name) }}">
         <div class="card-body"><h3>{{ term(crop.name) }}</h3><p>{{ t(crop.desc) }}</p><span class="link">{{ t('View details →') }}</span></div>
       </a>
       {% endfor %}
