@@ -2,3 +2,7 @@
 const toggle = document.getElementById("navToggle");
 const links = document.getElementById("navLinks");
 toggle.addEventListener("click", () => links.classList.toggle("open"));
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+}
